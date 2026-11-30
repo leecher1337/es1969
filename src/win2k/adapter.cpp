@@ -780,7 +780,7 @@ AddDevice
         
 
         if (!DeviceContext) return STATUS_INSUFFICIENT_RESOURCES;
-        RtlZeroMemory(DeviceContext, sizeof(DeviceContext));
+        RtlZeroMemory(DeviceContext, sizeof(*DeviceContext));
         
         pDeviceObject = IoGetAttachedDeviceReference(PhysicalDeviceObject);
         pDeviceExtension = (PDEVICE_EXTENSION)pDeviceObject->DeviceExtension;
