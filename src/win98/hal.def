@@ -1,0 +1,7 @@
+LIBRARY hal.dll
+EXPORTS
+    KeStallExecutionProcessor@4
+    READ_PORT_UCHAR@4
+    READ_PORT_USHORT@4
+    WRITE_PORT_UCHAR@8
+    WRITE_PORT_USHORT@8
