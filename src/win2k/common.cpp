@@ -11,6 +11,12 @@
 #include "common.h"
 #include "DRIVER.H"
 
+#ifdef ES1969_WIN98
+// Windows 98 SE support, see src/win98
+NTSTATUS AccessConfigSpace98(PVOID, BOOLEAN, PVOID, ULONG, ULONG);
+NTSTATUS Irq98Connect(PRESOURCELIST, PVOID);
+#endif
+
 #define STR_MODULENAME "es1969Adapter: "
 
 #define FLAG_PNP                0x01
@@ -400,6 +406,10 @@ Return Value:
     ASSERT(DeviceObject);
     ASSERT(Buffer);
 
+#ifdef ES1969_WIN98
+    // NTKERN's PDOs for PCI.VXD devices do not carry out IRP_MN_READ/WRITE_CONFIG
+    return AccessConfigSpace98(DeviceObject, Read, Buffer, Offset, Length);
+#endif
     Irp = IoAllocateIrp(DeviceObject->StackSize, FALSE);
     if ( !Irp ) return STATUS_INSUFFICIENT_RESOURCES;
 
@@ -716,6 +726,10 @@ Init
             if (NT_SUCCESS(ntStatus))
             {
                 ntStatus = m_pInterruptSync->Connect();
+#ifdef ES1969_WIN98
+                // Windows 98 SE's PortCls never calls the ISRs registered above
+                if (NT_SUCCESS(ntStatus)) ntStatus = Irq98Connect(ResourceList, PVOID(this));
+#endif
             }
 
             // if we could not connect or register the ISR, release the object.

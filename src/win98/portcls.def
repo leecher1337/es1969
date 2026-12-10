@@ -1,0 +1,14 @@
+LIBRARY portcls.sys
+EXPORTS
+    PcAddAdapterDevice@20
+    PcDispatchIrp@8
+    PcGetTimeInterval@8
+    PcNewInterruptSync@20
+    PcNewMiniport@8
+    PcNewPort@8
+    PcNewRegistryKey@36
+    PcNewResourceSublist@20
+    PcNewServiceGroup@8
+    PcRegisterAdapterPowerManagement@8
+    PcRegisterPhysicalConnection@20
+    PcRegisterSubdevice@12
